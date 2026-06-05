@@ -9,6 +9,23 @@ A modern, feature-rich desktop application for managing employee data, built wit
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Mac%20%7C%20Linux-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Release](https://img.shields.io/github/v/release/FEMZYKENTLTD/EMPLOYEE-MANAGEMENT-SYSTEM?style=for-the-badge&color=4caf50&label=Latest%20Release)
+
+---
+
+## ⚡ Quick Start — Just Want to Run It?
+
+**No installation needed. Just Java.**
+
+1. Go to [**Releases**](../../releases/latest) and download **`femzyk-v1.0.0.jar`**
+2. Open a terminal and run:
+
+```bash
+java -jar femzyk-v1.0.0.jar
+```
+
+> ✅ Requires **Java 11 or higher** — [Download Java](https://adoptium.net/)
+> 💾 Your data is automatically saved to `~/.femzyk/employees.db` and persists across restarts.
 
 ---
 
@@ -138,8 +155,8 @@ mvn -version     # Apache Maven 3.6+
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/EMPLOYEE-MANAGEMENT-SYSTEM.git
-cd EMPLOYEE MANAGEMENT SYSTEM
+git clone https://github.com/FEMZYKENTLTD/EMPLOYEE-MANAGEMENT-SYSTEM.git
+cd EMPLOYEE-MANAGEMENT-SYSTEM
 ```
 
 ### 2. Build
@@ -164,16 +181,21 @@ mvn javafx:run
 
 ## 🏗️ Building a Release
 
+This project uses **GitHub Actions** to automatically build and publish a release whenever a version tag is pushed.
+
 ```bash
-# Tag a version
-git tag v1.0.0
-git push origin v1.0.0
+# Tag a new version and push — Actions does the rest
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 GitHub Actions will automatically:
-1. Build the fat JAR
-2. Rename it `femzyk-v1.0.0.jar`
-3. Publish it as a **GitHub Release** with download link
+1. ✅ Compile the project with Maven
+2. ✅ Package everything into a fat JAR (JavaFX + SQLite bundled)
+3. ✅ Rename it `femzyk-v1.1.0.jar`
+4. ✅ Publish it as a **GitHub Release** with a download link
+
+> View all releases: [github.com/FEMZYKENTLTD/EMPLOYEE-MANAGEMENT-SYSTEM/releases](../../releases)
 
 ---
 
