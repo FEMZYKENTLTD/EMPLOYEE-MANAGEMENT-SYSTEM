@@ -1,0 +1,67 @@
+name: Build & Release
+
+# Triggers when you push a tag like v1.0.0, v1.1.0, etc.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout the repo
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      # 2. Set up Java 17 (compatible with JavaFX 17)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # 3. Build the fat JAR
+      - name: Build with Maven
+        run: mvn clean package -q
+
+      # 4. Get the tag name (e.g. v1.0.0)
+      - name: Get tag name
+        id: tag
+        run: echo "TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      # 5. Rename JAR to include version tag for clarity
+      - name: Rename JAR
+        run: |
+          mv target/femzyk-*.jar target/femzyk-${{ steps.tag.outputs.TAG }}.jar
+
+      # 6. Create GitHub Release and upload the JAR
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "femzyk Employee Management System ${{ steps.tag.outputs.TAG }}"
+          body: |
+            ## femzyk Employee Management System ${{ steps.tag.outputs.TAG }}
+
+            **CS 1102 Unit 8 — Function Interface, Stream API & JavaFX GUI**
+            Author: Olufemi Keripe (femzyk)
+
+            ### How to run
+            ```bash
+            java -jar femzyk-${{ steps.tag.outputs.TAG }}.jar
+            ```
+            > Requires Java 11 or higher. Data is saved to `~/.femzyk/employees.db` (SQLite).
+
+            ### Features
+            - Full CRUD: Add, Edit, Delete employees
+            - SQLite local persistence (data survives restarts)
+            - Stream API operations: filter, map, groupBy, statistics
+            - Function interface demonstrations
+            - Live age-filter slider
+          files: target/femzyk-${{ steps.tag.outputs.TAG }}.jar
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,20 @@
+# Maven build output
+target/
+dependency-reduced-pom.xml
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite database (stored in ~/.femzyk/ — not in repo)
+*.db
+*.db-shm
+*.db-wal
