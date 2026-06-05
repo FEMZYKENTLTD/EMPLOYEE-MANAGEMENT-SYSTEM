@@ -138,8 +138,8 @@ mvn -version     # Apache Maven 3.6+
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/femzyk.git
-cd femzyk
+git clone https://github.com/YOUR_USERNAME/EMPLOYEE-MANAGEMENT-SYSTEM.git
+cd EMPLOYEE MANAGEMENT SYSTEM
 ```
 
 ### 2. Build
